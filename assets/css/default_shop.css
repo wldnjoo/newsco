@@ -1,5 +1,8 @@
 @charset "utf-8";
  @import url("base.css");
+:root {
+  --header-height: 80px;
+}
 /* 초기화 */
 html, body {
 	width: 100%;
@@ -211,7 +214,7 @@ input[type=checkbox] {
 	z-index: 8;
 	width: 100%;
 	float: left;
-	height: 80px;
+	height: var(--header-height);
 	position: fixed;
 	left: 0;
 	top: 0;
@@ -225,7 +228,7 @@ input[type=checkbox] {
 #hd_wrapper {
 	position: relative;
 	width: 100%;
-  height: 80px;
+  height: var(--header-height);
 	margin: 0 auto;
 	padding: 0;
 	text-align: center;
@@ -238,7 +241,7 @@ input[type=checkbox] {
 	content: ""
 }
 #hd .wrap {
-  height: 80px;
+  height: var(--header-height);
 }
 #lang {
 	position: absolute;
@@ -767,6 +770,10 @@ input[type=checkbox] {
 	background: #fff;
 	zoom: 1;
 	z-index: 7;
+}
+#index #container {
+  margin-top: 0;
+  padding-top: var(--header-height);
 }
 /* #index #container  {height:100% !important; min-height:100%;} */
 #container #content {
@@ -5626,6 +5633,8 @@ html.no-overflowscrolling #sc_coupon_frm, html.no-overflowscrolling #od_coupon_f
 }
 .main_txt {
   margin-bottom: 50px;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.45);
 }
 .main_txt h1 {
   margin-bottom: 30px;
@@ -5656,7 +5665,7 @@ html.no-overflowscrolling #sc_coupon_frm, html.no-overflowscrolling #od_coupon_f
   font-weight: 500;
   color: #fff;
   line-height: 1.5;
-  transition: all 0.2s linear;
+  transition: background-color 0.2s linear, color 0.2s linear;
 }
 .main_direct li a div {
   position: absolute;
@@ -5668,12 +5677,10 @@ html.no-overflowscrolling #sc_coupon_frm, html.no-overflowscrolling #od_coupon_f
   border-radius: 50%;
   background: rgba(255,255,255,0.4);
   text-align: center;
-  transition: all 0.2s linear;
 }
 .main_direct li a div img:nth-child(2) {
   display: none;
 }
-/*.main_direct li:hvoer*/
 .main_direct li:hover a {
   background: rgba(44,162,219,0.8);
 }
@@ -5829,8 +5836,10 @@ html.no-overflowscrolling #sc_coupon_frm, html.no-overflowscrolling #od_coupon_f
 	height: auto;
 }
 .main_visual video {
+  display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: auto 16 / 9;
 }
 .swiper-progress-bar {
 	width: 55%;
@@ -8712,6 +8721,7 @@ a#newMapBtn {
   /*메인*/
   .main_visual .main_box {
     bottom: 115px;
+    padding-inline: 3%;
   }
   #main_01 .product li a {
     padding: 15px 25px;
@@ -8808,9 +8818,7 @@ a#newMapBtn {
     bottom: 33px;
     width: 100%;
   }
-
   .main_direct li a {
-    padding: 20px 15px;
     background: rgba(217,217,217,0.8);
     color: #222;
   }
@@ -8830,14 +8838,8 @@ a#newMapBtn {
 
 @media all and (max-width:1080px) {
   /*해더*/
-  #hd {
-    height: 60px;
-  }
-  #hd_wrapper {
-    height: 60px;
-  }
-  #hd .wrap {
-    height: 60px;
+  :root {
+    --header-height: 60px;
   }
   #gnb {
     display: none;
@@ -8860,12 +8862,10 @@ a#newMapBtn {
   #main_01 {
     margin-top: 0;
   }
-	.main_visual {
-		margin-top: 60px;
-	}
   .main_visual .main_box {
     position: relative;
     bottom: auto;
+    padding-inline: 0;
   }
   .main_txt {
     position: absolute;
@@ -9249,6 +9249,7 @@ a#newMapBtn {
   }
   .main_direct li a {
     width: 100%;
+    min-height: 106px;
     padding: 9px 11px;
     aspect-ratio: 4/3;
     border-radius: 10px;
@@ -9730,13 +9731,11 @@ a#newMapBtn {
   .main_txt {
     position: static;
     margin-top: 20px;
+    color: #222;
+    text-shadow: none;
   }
   .main_txt h1 {
     margin-bottom: 8px;
-    color: #222;
-  }
-  .main_txt p {
-    color: #222;
   }
   .main_direct {
     flex-wrap: wrap;
